@@ -181,6 +181,9 @@ const chk = document.getElementById("acepto")
 chk.checked = true;
 console.log(chk.checked, chk.hasAttribute("checked"))
 // true false
+
+
+
 }
 
 // 5. Taller: tres funciones que construyen.
@@ -189,14 +192,44 @@ console.log(chk.checked, chk.hasAttribute("checked"))
 //    tablaDeNotas(alumnos)          -> devuelve una <table>; la fila con calif < 6 lleva la clase "reprueba"
 //    Todo texto entra con textContent, nunca con innerHTML.
 {
+const caja = document.getElementById("caja");
+caja.style.backgroundColor = "Tomato";
+console.log(caja.getAttribute("style"));
+// background-color: Tomato;
+caja.dataset.usuarioId = 42;
+console.log(caja.getAttribute("data-usuario-id"));
+// 42
+console.log(typeof caja.dataset.usuarioId);
+//string
+caja.hidden = true ; //oculta el elemento
 
-
-  // Pruebas: la lista de la página base ya tiene 3 elementos.
-  // llenarLista(document.getElementById("lista"), ["a", "b"]);   // debe devolver 2 y dejar 5
-  // const t = tablaDeNotas([{ nombre: "Ana", calif: 9 }, { nombre: "Beto", calif: 5 }]);
-  // document.getElementById("tabla-destino").append(t);          // Beto sale en rojo
+//QUE IMPRIME?
+//A
+const campo = document.getElementById("nombre");
+campo.value = "Beto";
+console.log(campo.value, campo.getAttribute("value"));
+//prediccion: imprime beto 
+//ejecucion: 
+//B
+const chk = document.getElementById("acepto");
+chk.checked = true;
+console.log(chk.checked, chk.hasAttribute("checked"));
+//prediccion: imprime true 
+//ejecucion:
+//C
+const caja2 = document.getElementById("caja");
+caja2.classList.add("a" , "b");
+caja2.classList.remove("Tarjeta");
+console.log(caja2.className);
+//prediccion: imprime tarjeta y luego la letra a o b
+//ejecucion:
+//D
+const caja3 = document.getElementById("caja");
+console.log(caja3.classList.toggle("X"));
+caja3.classList.toggle("X");
+//prediccion: imprime caja y luego X 
+//ejecucion
 }
-
 
 /* ====================================================================
    MIÉRCOLES 25 · Atributos, classList, style y data-*
@@ -212,11 +245,48 @@ console.log(chk.checked, chk.hasAttribute("checked"))
 //    mostrarOcultar(id)               -> alterna hidden del elemento; devuelve si quedó visible, o null si no existe
 //    dato(id, clave, valor = "n/d")   -> guarda valor en data-clave y devuelve lo guardado (siempre texto)
 {
-  // TODO: function alternarTema() { ... }
-  // TODO: function mostrarOcultar(id) { ... }
-  // TODO: function dato(id, clave, valor = "n/d") { ... }
+  function alternarTema() {
+    let body = document.body;
+    body.classList.toggle("oscuro");
+    return body.classList.contains("oscuro");
+  }
+console.log(alternarTema());
 
-  // Pruebas en la consola: alternarTema(), mostrarOcultar("caja"), dato("caja", "usuarioId", 42)
+  function mostrarOcultar(id) {
+    let elemento = document.getElementById(id)
+    if (document.getElementById(id) === null) return null
+    elemento.classList.toggle(id)
+
+    return elemento.classList.contains(id)
+  }
+
+console.log(mostrarOcultar("caja"))
+console.log(mostrarOcultar("caja"))
+console.log(mostrarOcultar("nada"))
+
+  function dato(id, clave, valor = "n/d") {
+    let data = document.getElementById(id)
+    data.dataset[clave] = valor
+    return data.dataset[clave]
+  }
+
+console.log(dato("caja","usuarioId", 42))
+
+const btn = document.getElementById("btn")
+const salida = document.getElementById("salida")
+let clics = 0;
+btn.addEventListener("click", () => {
+  clics++
+  salida.textContent = `clics: ${clics}`;
+})
+btn.click(); //simula un clic
+btn.click();
+console.log(salida.textContent); // Clics: 2
+
+btn.addEventListener("click", saludar()); //saludar() corre al registrar || y al hacer clic no pada nada
+btn.addEventListener("click", saludar);
+btn.addEventListener("click", () => { saludar("Ana")
+});
 }
 
 
