@@ -283,12 +283,21 @@ btn.click(); //simula un clic
 btn.click();
 console.log(salida.textContent); // Clics: 2
 
-btn.addEventListener("click", saludar()); //saludar() corre al registrar || y al hacer clic no pada nada
-btn.addEventListener("click", saludar);
-btn.addEventListener("click", () => { saludar("Ana")
-});
-}
 
+// btn.addEventListener("click", saludar);
+//btn.addEventListener("click", () => { saludar("Ana")
+};
+
+
+//const lista = document.getElementById("lista")
+//lista.addEventListener("click", (e) => {
+//  if (!li) return;
+//  li.classList.toggle("activo")
+//})
+//  lista.children[0].click() // clic en "uno"
+const nuevo = document.createElement("li")
+lista.append(nuevo)
+nuevo.click(lista.querySelectorAll(".activo").length) // 3
 
 /* ====================================================================
    JUEVES 26 · Eventos
@@ -296,7 +305,35 @@ btn.addEventListener("click", () => { saludar("Ana")
 
 // 8. Predice antes de ejecutar (casos A a D de la diapositiva). Usa btn y lista.
 {
-  // TODO: comprueba la trampa de los paréntesis y el burbujeo.
+    // Prediccion A: 1
+    let n = 0;
+    const sube = () => { n++; };
+    btn.addEventListener("click", sube());
+    btn.click(); btn.click();
+    console.log(n);
+    // Resultado: 1 , con parentesis, sube() se ejecuta. Ahi n pasa a 1. Al boton le llega lo que devuelve sube(), que es undefined asi que el boton no queda con nada que hacer y los dos clics no suben nada
+
+    // Prediccion B: 2
+    let n2 = 0;
+    const sube2 = () => { n2++; };
+    btn.addEventListener("click", sube2);     // sin paréntesis
+    btn.click(); btn.click();
+    console.log(n2);
+    // Resultado: 2, el boton la ejecuta cada vez que alguien hace clic: dos clics, dos veces n++
+
+    // Prediccion C: null
+    lista.addEventListener("click", (e) => {
+      e.target.closest("li").classList.toggle("activo");
+    });
+    lista.children[1].click();
+    console.log(lista.querySelector(".activo"));
+    // Resultado: null , children[1] que ya tenia la clase "activo" al quedar sin la clase, querySelector no encuentra nada y devuelve null
+
+    // Prediccion D: lista documento
+    document.addEventListener("click", () => console.log("documento"));
+    lista.addEventListener("click", () => console.log("lista"));
+    lista.children[0].click();
+    // Resultado: lista documento , se sube desde el elemento donde ocurrió hacia la variable padre
 }
 
 // 9. Taller: contador, tema y detalle (zona "Contador, tema y detalle").
@@ -306,8 +343,44 @@ btn.addEventListener("click", () => { saludar("Ana")
 //    - El botón de detalle muestra u oculta el párrafo con hidden
 //      y cambia su propio texto entre "Mostrar" y "Ocultar".
 {
-  // TODO: let n = 0;
-  // TODO: document.getElementById("mas").addEventListener("click", ...);
+ let contador = 0;
+ const num = document.getElementById("num");
+ document.getElementById("mas").addEventListener("click", () => {
+   contador++;
+   num.textContent = contador;
+ })
+ document.getElementById("menos").addEventListener("click", () => {
+   if (contador > 0) {
+     contador--;
+     num.textContent = contador;
+   }
+ })
+document.getElementById("mas").click(); document.getElementById("mas").click(); document.getElementById("menos").click();
+console.log(num.textContent)
+
+ document.getElementById("tema").addEventListener("click", () => {
+    document.body.classList.toggle("oscuro")
+  });
+document.body.className = ""
+  tema.click()
+  console.log(document.body.className)
+  tema.click()
+  console.log(document.body.className)
+
+  const botonDetalle = document.getElementById("det");
+  const detalle = document.getElementById("detalle");
+  botonDetalle.addEventListener("click", () => {
+    detalle.hidden = !detalle.hidden
+    if (detalle.hidden) {
+      botonDetalle.textContent = "Mostrar"
+    } else {
+      botonDetalle.textContent = "Ocultar"
+    }
+  });
+botonDetalle.click()
+  console.log(detalle.hidden, botonDetalle.textContent)
+  botonDetalle.click()
+  console.log(detalle.hidden, botonDetalle.textContent)
 }
 
 // 10. Delegación: un solo escuchador en la lista de la página base.
