@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de videojuegos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>NETA STORE</h1>
+    <p>Tienda de videojuegos.</p>
+  </header>
+
+  <main class="tienda">
+    <section>
+      <h2>Nuestro Catalogo</h2>
+      <div class="filtros">
+        <label class="campo">Buscar producto
+          <input type="text" id="campoBusqueda" placeholder="Ej. doom">
+        </label>
+        <label class="campo">Categoria
+          <select id="selectCategoria">
+            <option value="todas">Todas las categorias</option>
+          </select>
+        </label>
+      </div>
+      <p id="msgCatalogo" class="mensaje"></p>
+      <div id="catalogo" class="catalogo"></div>
+    </section>
+
+    <aside class="panel">
+      <section>
+        <h2>Carrito</h2>
+        <ul id="listaCarrito" class="lista"></ul>
+        <p class="total"><span>Total</span><span id="total">$0.00</span></p>
+        <p id="msgCarrito" class="mensaje"></p>
+      </section>
+
+      <section>
+        <h2>Cupon</h2>
+        <div class="fila">
+          <input type="text" id="campoCupon" placeholder="Código de cupón" aria-label="Código de cupón">
+          <button type="button" id="botonCupon" class="boton">Aplicar</button>
+        </div>
+        <p id="msgCupon" class="mensaje"></p>
+      </section>
+
+      <section>
+        <button type="button" id="botonFinalizar" class="boton boton-grande">Finalizar pedido</button>
+        <p id="codigoPedido" class="codigo"></p>
+      </section>
+
+      <section>
+        <h2>Resumen por categoria</h2>
+        <table>
+          <thead>
+            <tr><th>Categoria</th><th>Unidades</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody id="cuerpoResumen"></tbody>
+        </table>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
