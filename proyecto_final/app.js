@@ -1,7 +1,7 @@
 "use strict";
 function iniciar() {
 
-  // PRODUCTOS 
+// PRODUCTOS 
   const productos = [
     { id: 1, nombre: "Minecraft", categoria: "Aventura", precio: 549, stock: 10 },
     { id: 2, nombre: "GTA VI", categoria: "Acción", precio: 1499, stock: 5 },
@@ -10,7 +10,8 @@ function iniciar() {
     { id: 5, nombre: "Balatro", categoria: "Indie", precio: 249, stock: 8 },
     { id: 6, nombre: "Helldivers II", categoria: "Acción", precio: 699, stock: 4 },
     { id: 7, nombre: "Deltarune", categoria: "Aventura", precio: 199, stock: 9 },
-    { id: 8, nombre: "Doom Eternal", categoria: "Acción", precio: 499, stock: 2 }
+    { id: 8, nombre: "Doom Eternal", categoria: "Acción", precio: 499, stock: 2 },
+    { id: 9, nombre: "Dark Souls 2", categoria: "Acción", precio: 799, stock: 5 }
   ]
 
 const categorias = ["Acción", "Aventura", "Indie"];
@@ -64,8 +65,8 @@ const cuerpoResumen = document.querySelector("#cuerpoResumen")
   function buscarProducto(id) {
     return productos.find(function (producto) {
       return producto.id === id;
-    });
-  } // SIIX SEVEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEN JEJEJJE ✡️✡️✡️
+    });// SIIX SEVEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEN JEJEJJE ✡️✡️✡️
+  } 
 
   function filtrarProductos(productos, texto, categoria = "todas") {
     const busqueda = texto.trim().toLowerCase();
